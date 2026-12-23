@@ -1,0 +1,22 @@
+User-agent: *
+Allow: /
+Disallow: /wp-content/
+Disallow: /wp-includes/
+Disallow: /img/
+Disallow: /serverads/
+Disallow: /serverandroid/
+Disallow: /serverbadr/
+Disallow: /serversalah/
+Disallow: /moreapp/
+Disallow: /privacy/*.zip$
+Disallow: /privacy/vendor/
+Disallow: /privacy/package
+Disallow: /privacy/gulpfile.js
+Disallow: /privacy/README.md
+Disallow: /devgame.txt
+Disallow: /lynacamper.txt
+Disallow: /lynaicemaker.txt
+Disallow: /lynasupermarket.txt
+Disallow: /ragdollsandbox.txt
+
+Sitemap: https://loowz.com/sitemap.xml

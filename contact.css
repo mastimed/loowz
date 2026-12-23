@@ -1,0 +1,50 @@
+.contactPage{min-height:100dvh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 27% 63%,#9948ff 0,transparent 52%),linear-gradient(120deg,#5417bf,#7021de 55%,#4413a5)}
+.contactPage header{margin-block:0}
+.contactPage footer{background:none}
+.contactPage footer:before{content:none}
+.contactPage .contactBtn{background:var(--yellow);color:var(--ink)}
+.desk{display:grid;grid-template-columns:41% 55%;gap:4%;align-items:center;padding:36px 0 70px;max-width:1210px}
+.intro{position:relative;animation:enter .5s both}
+.intro h1{font-size:clamp(54px,6.4vw,92px);line-height:1}
+.intro h1>*{display:inline}
+:lang(fr) .intro h1{font-size:clamp(33px,4.45vw,69px)}
+.intro p{max-width:22em;margin:27px 0 20px;font-size:clamp(17px,1.4vw,21px)}
+.address,#copy,.submitRow{display:flex;align-items:center;gap:10px}
+.address{width:max-content;font-size:1.1em;font-weight:900}
+.address svg{color:var(--yellow);stroke-width:2}
+.address:hover{text-decoration:underline;text-underline-offset:5px}
+.flying{position:relative;margin-top:18px}
+.flying img{width:78%;margin-left:12%;filter:drop-shadow(0 15px 15px #370c9644);animation:bob 4.8s infinite ease-in-out}
+.flying svg{position:absolute;left:-18%;bottom:0;width:58%;height:auto;transform:rotate(5deg);stroke:#fff9;stroke-width:2.5;stroke-dasharray:8 9;animation:flight 3s linear infinite}
+@keyframes flight{to{stroke-dashoffset:-102}}
+form{animation:enter .45s both;background:white;color:var(--ink);box-shadow:0 10px #460e9a55,0 25px 55px #26046844;border-radius:34px;padding:clamp(26px,3.1vw,48px);min-width:0;scroll-margin-top:16px}
+form h2{font-size:clamp(30px,3vw,46px);margin-bottom:30px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 18px}
+.wide{grid-column:1/-1}
+label{font-size:15px;font-weight:900}
+input,select,textarea{appearance:none;display:block;width:100%;margin-top:6px;font:700 16px/1.45 Nunito,sans-serif;outline:none;border-radius:13px;border:1.5px solid #e5def3;color:var(--ink);background:#faf9fe;padding:12px 14px;transition:.2s}
+input:focus,select:focus,textarea:focus{border-color:var(--purple);box-shadow:0 0 0 4px #752be813;background-color:white}
+textarea{resize:vertical;min-height:113px}
+select{cursor:pointer;padding-right:37px;white-space:nowrap;text-overflow:ellipsis;background:#faf9fe url("data:image/svg+xml,%3Csvg width='17' height='10' viewBox='0 0 17 10' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 2l6.5 6 6.5-6' fill='none' stroke='%237126d6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 15px center no-repeat}
+select:focus{background-color:white}
+select:invalid,::placeholder{color:#81768f;opacity:1}
+option{color:var(--ink)}
+#count{float:right;font-size:13px;color:#756888;font-weight:700}
+[aria-invalid=true]{border-color:#c1325b}
+small:not(:empty){display:block;margin-top:4px;color:#b52047;font-size:13px}
+.submitRow{margin-top:24px;gap:clamp(16px,2vw,34px)}
+.submitRow .primary{box-shadow:0 4px 0 #f5ac12,0 7px 15px #d98c1026;font-size:16px;height:52px;padding:0 23px}
+.submitRow .primary svg{width:20px;stroke-width:2.3}
+#copy{font-size:15px;color:#691dca;font-weight:900;gap:7px}
+#copy svg{width:19px;stroke-width:2}
+#copy:hover{text-decoration:underline}
+#hint,#result{font-size:14px;color:#716284;margin-top:18px}
+#result{color:#551aa9;font-weight:800}
+#result:empty,[hidden]{display:none}
+@media(max-width:1000px){.desk{grid-template-columns:38% 59%;gap:3%}.submitRow .primary{padding-inline:17px}.intro h1{font-size:5.9vw}.fields{gap:14px}.submitRow{flex-wrap:wrap}.address{font-size:16px}}
+@media(max-width:780px){
+.desk{display:block;padding:16px 0 50px;max-width:590px}.intro{margin:16px 0 30px}.intro h1,:lang(fr) .intro h1{margin:0;font-size:clamp(34px,7.4vw,52px)}.intro p{max-width:65%;font-size:16px;margin:19px 0 12px}.flying{position:absolute;width:37%;right:-4%;bottom:9%}.flying img{width:100%;margin:0}.flying svg{display:none}form h2{margin-bottom:23px}
+}
+@media(max-width:550px){
+.desk{width:91%}.intro{margin:10px 3% 23px}.intro h1{font-size:10vw}:lang(fr) .intro h1{font-size:7.2vw}.intro p{font-size:15px;max-width:64%;margin:14px 0 10px}.address{font-size:15px}.flying{bottom:12%;width:40%}form{padding:26px 20px;border-radius:24px}.fields{grid-template-columns:minmax(0,1fr);gap:14px}input,select,textarea{padding:10px 12px;margin-top:4px}select{padding-right:33px}.submitRow{flex-direction:column;gap:22px}.submitRow .primary{width:100%}#hint{text-align:center;margin-top:10px}#copy{order:2}form h2{font-size:28px}}
+
