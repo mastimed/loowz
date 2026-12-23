@@ -60,3 +60,6 @@ dialog{margin:auto;padding:0;border:none;border-radius:30px;color:var(--ink);wid
 @media(max-width:365px){.actions{gap:11px;font-size:13px}.actions .primary{padding:0 12px}.copy p{font-size:15px}h1{font-size:13vw}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.waiting{opacity:1;translate:none}}
 @media(min-width:521px){nav .contactBtn{display:none}}
+.pick{position:absolute;top:14px;left:14px;font-size:14px;font-weight:900;background:var(--yellow);color:var(--ink);border-radius:30px;padding:5px 12px;box-shadow:0 3px 9px #26075830}
+.card{display:flex;flex-direction:column}.card .art,.card .details{width:100%}.card .details{flex:1;gap:6px}.card b{line-height:1.04;margin-bottom:5px}.card .jump{flex:none}.bio h2{width:auto;line-height:1.02;max-width:100%}.bio{min-width:0}.bio .primary{height:auto;padding:15px 20px;text-align:center}.bio .primary svg{flex:none}
+@media(max-width:470px){.pages{gap:8px}.card b{font-size:22px}.bio{padding:22px}.bio h2{font-size:28px}.bio .primary{font-size:15px;padding:12px 15px}}
