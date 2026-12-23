@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6320cc">
+<title>Contact — LOOWZ Games Studio</title>
+<meta name="description" content="Contact LOOWZ Games Studio for player support, partnerships, press and feedback.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="common.js"></script>
+<script defer src="contact.js"></script>
+<link rel="stylesheet" href="contact.css">
+<link rel="canonical" href="https://loowz.com/contact.html">
+<meta property="og:url" content="https://loowz.com/contact.html">
+<meta property="og:title" content="Contact — LOOWZ Games Studio">
+<meta property="og:image" content="https://loowz.com/assets/studio.webp">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+ <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+ <symbol id="chev" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+ <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></symbol>
+ <symbol id="pad" viewBox="0 0 30 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M8 3C3 3 2 9 1 15c-1.2 8 4 9 8.7 3h10.6c4.7 6 9.9 5 8.7-3C28 9 27 3 22 3c-4 0-4 1-7 1S12 3 8 3Zm-.3 4.5h2.4v2.6h2.6v2.4h-2.6v2.6H7.7v-2.6H5v-2.4h2.7zM20 11a1.6 1.6 0 1 0 .01 0M23.5 7.5a1.6 1.6 0 1 0 .01 0"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M7 4.7q0-1.7 1.5-.9l12 7.3q1.4.9 0 1.8l-12 7.3q-1.5.8-1.5-.9z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+ <symbol id="rays" viewBox="0 0 54 58"><path d="M6 29 10 5m9 30L39 9M27 46l22-4" stroke-width="7"/></symbol>
+</svg>
+<div id="home" class="hero contactPage">
+<header class="wrap">
+<a href="index.html#home" class="logo"><img src="assets/logo.png" alt="LOOWZ Games Studio"></a>
+<nav id="nav">
+<a href="index.html#home"  data-fr="Accueil">Home</a>
+<a href="index.html#games" data-fr="Nos jeux">Our Games</a>
+<a href="index.html#studio" data-fr="Le studio">Studio</a>
+<a href="index.html#team" data-fr="Équipe">Team</a>
+</nav>
+<div class="right">
+<div class="languages">
+<button id="language" aria-label="Language / Langue" aria-expanded="false" aria-controls="choices"><svg><use href="#globe"/></svg><span>EN</span><svg><use href="#chev"/></svg></button>
+<div id="choices" hidden><button lang="en">English</button><button lang="fr">Français</button></div>
+</div>
+<a href="#form" aria-current="page" class="contactBtn"><span data-fr="Contact">Get in touch</span><svg><use href="#up"/></svg></a>
+<button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
+</div>
+</header>
+<main class="wrap desk">
+<section class="intro">
+<h1><span data-fr="Un petit">Let’s</span> <strong data-fr="mot ?">talk!</strong><svg class="rays"><use href="#rays"/></svg></h1>
+<p data-fr="Besoin d’aide sur un jeu ? Une idée de partenariat ? Écrivez à l’équipe LOOWZ.">Need help with a game or have a partnership in mind? Get in touch with the LOOWZ team.</p>
+<a class="address" href="mailto:contact@loowz.com"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m3 6 9 7 9-7"/></svg>contact@loowz.com</a>
+<div class="flying"><svg viewBox="0 0 250 120" aria-hidden="true"><path d="M1 113 Q99 129 130 59 C157 -15 55 5 80 56 S195 92 247 2"/></svg><img src="assets/mail.webp" alt=""></div>
+</section>
+<form id="form" novalidate>
+<h2><span data-fr="Votre">Your</span> <em data-fr="message">message</em></h2>
+<div class="fields">
+<label><span data-fr="Nom">Name</span><input id="person" name="name" type="text" autocomplete="name" required maxlength="85" placeholder="Your name" data-placeholder="Votre nom"><small></small></label>
+<label><span data-fr="Adresse e-mail">Email</span><input id="email" type="email" name="email" required autocomplete="email" maxlength="150" placeholder="you@example.com" data-placeholder="vous@exemple.fr"><small></small></label>
+<label class="wide" id="topicLabel"><span data-fr="Motif">Topic</span>
+<select id="topic" name="topic" required>
+<option value="" disabled selected data-fr="Choisir un motif">How can we help?</option>
+<option value="support" data-fr="Assistance sur un jeu">Game support</option>
+<option value="feedback" data-fr="Avis sur un jeu">Game feedback</option>
+<option value="business" data-fr="Partenariats">Partnerships</option>
+<option value="media" data-fr="Presse et créateurs">Press &amp; creators</option>
+<option value="other" data-fr="Autre demande">General inquiry</option>
+</select><small></small></label>
+<label id="gameLabel" hidden><span data-fr="Jeu">Game</span><select name="game" id="game">
+<option value="" selected disabled data-fr="Choisir un jeu">Choose a game</option>
+<option value="topnado">Topnado</option><option value="torsy">Torsy</option><option value="yetis">Yetis Obby</option><option value="kitty">I Am Kitty</option><option value="lastdays">Last Days</option><option value="granny">Granny</option><option value="repo">R.E.P.O</option><option value="mix">Mr Mix</option><option value="other" data-fr="Autre jeu">Another game</option>
+</select><small></small></label>
+<label class="wide"><span data-fr="Objet">Subject</span><input id="subject" name="subject" required maxlength="110" placeholder="A short summary" data-placeholder="En quelques mots"><small></small></label>
+<label class="wide"><span>Message</span><span id="count">0 / 1500</span>
+<textarea name="message" id="message" rows="4" maxlength="1500" required placeholder="Tell us a little more…" data-placeholder="Dites-nous en plus…"></textarea><small></small></label>
+</div>
+<div class="submitRow">
+<button class="primary" type="submit"><span data-fr="Ouvrir ma messagerie">Continue to email</span><svg viewBox="0 0 24 24"><path d="m21 3-7 18-4-7-7-4zM10 14 21 3"/></svg></button>
+<button id="copy" type="button"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M15 5q0-2-3-2H6Q3 3 3 6v6q0 3 2 3"/></svg><span data-fr="Copier le texte">Copy message</span></button>
+</div>
+<p id="hint" data-fr="Vérifiez le brouillon et envoyez-le dans votre messagerie.">Review and send your draft in your email app.</p>
+<p id="result" role="status"></p>
+<textarea readonly hidden id="manual" aria-label="Message"></textarea>
+</form>
+</main>
+
+<footer><div class="wrap"><div class="end"><a href="index.html" class="logo"><img src="assets/logo.png" alt="LOOWZ Games Studio"></a>
+<span>© 2026 LOOWZ Games Studio</span><div class="social"><a href="https://web.facebook.com/loowz" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/loowz_studio/" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/loowz_studio" target="_blank" rel="noopener">X</a></div><a href="#home" class="back" aria-label="Home / Accueil"><svg><use href="#arrow"/></svg></a></div></div></footer>
+</div>
+</body></html>
