@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,"><meta name="robots" content="noindex,follow"><title>Topnado</title>
+<style>
+body{margin:0;background:radial-gradient(ellipse at center,#2546a0,#10153a);color:white;user-select:none;-webkit-user-select:none;overflow:hidden;touch-action:none}
+canvas{display:block;width:100vw;height:100dvh;outline:none}
+main{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:italic 900 8vmin system-ui;letter-spacing:-.04em;text-shadow:0 5px #0f1842}
+progress{width:100%;height:12px;accent-color:#ffce38}
+</style>
+<canvas id="game" tabindex="0" aria-label="Topnado"></canvas>
+<main>TOPNADO<progress value="0" max="1"></progress></main>
+<script src="c6aaedcbb8.loader.js?v=c6aaedcbb8"></script>
+<script>
+// The standalone site uses browser language and Unity Services.
+window.portalLanguage=({fr:1,es:2,ar:3})[navigator.language.split('-')[0]]||0;
+async function unpack(names,type){
+ const chunks=await Promise.all(names.map(async name=>{
+  const r=await fetch('./topnado-c6aaedcbb8-'+name+'.bin?v=c6aaedcbb8');
+  if(!r.ok)throw Error(name+' '+r.status);
+  return r.blob();
+ }));
+ const stream=new Blob(chunks).stream().pipeThrough(new DecompressionStream('gzip'));
+ const blob=await new Response(stream).blob();
+ return URL.createObjectURL(blob.slice(0,blob.size,type));
+}
+const canvas=document.querySelector('canvas'), loader=document.querySelector('main');
+Promise.all([unpack([0,1],'application/octet-stream'),unpack(['framework.js'],'text/javascript'),unpack(['wasm'],'application/wasm')])
+.then(([dataUrl,frameworkUrl,codeUrl])=>createUnityInstance(canvas,{
+ dataUrl,frameworkUrl,codeUrl,
+ streamingAssetsUrl:'.',companyName:'Masti',productName:'Topnado',productVersion:'1.0',
+ devicePixelRatio:Math.min(window.devicePixelRatio,1.5)
+},p=>document.querySelector('progress').value=p)).then(()=>{loader.remove();canvas.focus()})
+.catch(error=>{loader.textContent='Reload to retry';console.error(error)});
+</script></html>
