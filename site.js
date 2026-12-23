@@ -49,6 +49,7 @@ function trailer(){
 function details(i){
  const [key,title,en,fr,desc,frDesc]=games[i];
  let more='<a class="textlink" href="contact.html?lang='+lang+'&amp;game='+encodeURIComponent(key)+'">'+t('Ask about this game','Contacter le studio')+icon('up')+'</a>';
+ if(appStore[key])more='<a class="textlink" href="'+appStore[key].split('/').at(-2)+'.html">'+t('Game guide','Guide du jeu')+icon('up')+'</a>'+more;
  if(appStore[key])more='<a class="primary" target="_blank" rel="noopener" href="'+appStore[key]+'">'+t('View on App Store','Voir sur l’App Store')+icon('up')+'</a>'+more;
  if(key==='topnado')more='<a class="primary" target="_blank" rel="noopener" href="https://loowz.com/topnado/">'+t('Play online','Jouer en ligne')+icon('up')+'</a><button class="textlink" data-watch>'+icon('play')+t('Watch trailer','Voir le trailer')+'</button><a class="textlink" target="_blank" rel="noopener" href="https://www.amazon.com/dp/B0HWQS7BC1">Amazon Appstore '+icon('up')+'</a>';
 
@@ -74,3 +75,4 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-watch]'))traile
 gamesList();
 
 if(location.hash==='#last-days')details(games.findIndex(game=>game[0]==='lastdays'));
+if(location.protocol==='file:')document.querySelector('.guides a').href='topnado/index.html';
